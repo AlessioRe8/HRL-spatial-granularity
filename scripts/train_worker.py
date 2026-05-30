@@ -50,7 +50,7 @@ if __name__ == "__main__":
     )
     
     print("Starting Training...")
-    model.learn(total_timesteps=500000, progress_bar=True)
+    model.learn(total_timesteps=1000000, progress_bar=True)
     
     model.save(MODEL_PATH[:-4])
     print("Model Saved Successfully!")

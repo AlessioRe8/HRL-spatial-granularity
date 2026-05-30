@@ -1,11 +1,9 @@
 import sys
 import os
 
-# Get the absolute path to the parent directory (hrl-project-2)
 current_dir = os.path.dirname(os.path.abspath(__file__))
 parent_dir = os.path.dirname(current_dir)
 
-# Add it to the system path so Python knows to look there
 if parent_dir not in sys.path:
     sys.path.append(parent_dir)
 
@@ -18,7 +16,6 @@ import numpy as np
 from envs.seed_wrapper import SeedRestrictorWrapper
 from envs.waypoint_wrapper import DynamicWaypointWrapper
 
-# Configuration
 from config import ENV_NAME, TEST_SEEDS, K_DENSITY, MODEL_PATH
 
 def make_eval_env():

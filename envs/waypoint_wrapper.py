@@ -10,14 +10,11 @@ class DynamicWaypointWrapper(gym.Wrapper):
     def __init__(self, env, k_density=4):
         super().__init__(env)
         self.k_density = k_density
-        self.waypoints = []  # List of (x, y) tuples
+        self.waypoints = []
         self.current_wp_index = 0
-        
-        # 1. Modify the Observation Space
-        # MiniGrid usually outputs a dict with 'image'. We add a 'vector' to it.
+
         original_obs_space = self.env.observation_space
         self.observation_space = spaces.Dict({
-            'image': original_obs_space['image'],
             'direction': original_obs_space['direction'],
             'direction_vector': spaces.Box(low=-1.0, high=1.0, shape=(2,), dtype=np.float32)
         })
@@ -41,9 +38,7 @@ class DynamicWaypointWrapper(gym.Wrapper):
         if goal_pos is not None:
             # 1. Run A* to get the full shortest path
             full_path = get_astar_path(self, start_pos, goal_pos)
-            
-            # 2. Slice the path based on k_density (e.g., every 4th step)
-            # We skip the first element (0) because we don't want a waypoint on the agent's head
+        
             self.waypoints = full_path[self.k_density - 1 :: self.k_density]
             
             # Ensure the final goal is always the last waypoint
@@ -56,7 +51,6 @@ class DynamicWaypointWrapper(gym.Wrapper):
         
         return self._get_custom_obs(obs), info
 
-    # ... (Keep the step() and _get_custom_obs() methods exactly the same as your previous wrapper)
     def step(self, action):
         obs, reward, terminated, truncated, info = self.env.step(action)
         agent_pos = tuple(self.unwrapped.agent_pos)
@@ -81,7 +75,6 @@ class DynamicWaypointWrapper(gym.Wrapper):
         if norm > 0: direction = direction / norm
             
         return {
-            'image': original_obs['image'],
             'direction': original_obs['direction'],
             'direction_vector': direction.astype(np.float32)
         }

@@ -12,11 +12,6 @@ class SeedRestrictorWrapper(gym.Wrapper):
         self.current_seed_index = 0
 
     def reset(self, *, seed=None, options=None):
-        #Best for training
         chosen_seed = random.choice(self.allowed_seeds)
         
-        # Best for testing/evaluation
-        # chosen_seed = self.allowed_seeds[self.current_seed_index]
-        # self.current_seed_index = (self.current_seed_index + 1) % len(self.allowed_seeds)
-
         return self.env.reset(seed=chosen_seed, options=options)
